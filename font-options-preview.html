@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bakery font style options</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@400;500;600&family=Fraunces:opsz,wght@9..144,400;9..144,500&family=Manrope:wght@400;500;600&family=Playfair+Display:wght@400;500;600&family=Cormorant+Garamond:wght@400;500;600&family=Montserrat:wght@400;500;600&family=Lora:wght@400;500;600&family=Nunito+Sans:wght@400;500;600&family=Libre+Baskerville:wght@400;700&family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400;1,6..96,500&family=Source+Sans+3:wght@400;500;600&family=Spectral:wght@400;500;600&family=Work+Sans:wght@400;500;600&family=Gloock&family=Outfit:wght@400;500;600&family=Josefin+Slab:wght@400;500;600&family=Karla:wght@400;500;600&family=Merriweather:wght@400;500;600&family=Alegreya:wght@400;500;600&family=Lato:wght@400;700&family=Caveat:wght@400;500;600;700&family=Kalam:wght@300;400;700&family=Patrick+Hand&family=Handlee&family=Architects+Daughter&family=Satisfy&family=Prata&family=Italiana&family=Instrument+Serif:ital@0;1&family=DM+Serif+Display:ital@0;1&family=Libre+Caslon+Display&display=swap" rel="stylesheet">
+  <style>
+    :root { --ivory: #f2f6ef; --beige: #dce8d9; --caramel: #7c9a63; --cocoa: #4f6545; --espresso: #2b3a2f; --muted: #667a68; }
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 28px 34px 40px; background: var(--ivory); color: var(--espresso); font: 14px/1.6 "DM Sans", sans-serif; }
+    header { max-width: 1180px; margin: 0 auto 22px; }
+    h1 { margin: 0 0 4px; font: 500 32px/1.2 "Playfair Display", Georgia, serif; }
+    header p { margin: 0; color: var(--muted); }
+    .grid { display: grid; max-width: 1180px; margin: auto; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    article { min-width: 0; padding: 21px 23px 20px; border: 1px solid rgba(79,101,69,.18); border-radius: 8px; background: linear-gradient(145deg,#f8f6ef,#eee9dc); }
+    article:nth-child(odd) { background: linear-gradient(145deg,#e4eddf,#d6e3d1); }
+    article.current { border-color: var(--caramel); box-shadow: inset 0 0 0 1px var(--caramel); }
+    .label { display: flex; justify-content: space-between; gap: 10px; align-items: center; margin: 0 0 12px; color: var(--cocoa); font: 600 10px/1.4 "DM Sans", sans-serif; letter-spacing: 1.4px; }
+    .pair { padding: 4px 8px; border-radius: 20px; background: rgba(220,232,217,.85); font-size: 9px; letter-spacing: .3px; white-space: nowrap; }
+    .sample-title { margin: 0 0 8px; font-size: clamp(29px, 3.4vw, 40px); line-height: 1.08; font-weight: 500; letter-spacing: -.025em; }
+    .sample-copy { max-width: 500px; margin: 0 0 14px; color: var(--muted); font-size: 14px; line-height: 1.55; }
+    .sample-menu { padding-top: 11px; border-top: 1px solid rgba(79,101,69,.2); font-size: 13px; }
+    .sample-menu strong { font-size: 20px; font-weight: 500; }
+    @media (max-width: 680px) { body { padding: 20px 16px; } .grid { grid-template-columns: 1fr; } .label { align-items: flex-start; flex-direction: column; } }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Font style options</h1>
+    <p>Same bakery wording and green/cream palette. Only the heading and body fonts vary.</p>
+  </header>
+  <main class="grid">
+    <article class="current" style="font-family:'DM Sans',sans-serif">
+      <p class="label">01 · CURRENT <span class="pair">Playfair Display + DM Sans</span></p>
+      <h2 class="sample-title" style="font-family:'Playfair Display',Georgia,serif">A little warmth,<br><em>fresh from the oven.</em></h2>
+      <p class="sample-copy">Small-batch bakes, thoughtfully made for cosy celebrations and everyday cravings.</p>
+      <div class="sample-menu"><strong style="font-family:'Playfair Display',Georgia,serif">Everyday favourites</strong><br>Chocolate muffins · Vanilla muffins · Chocolate chip cookies</div>
+    </article>
+    <article style="font-family:'Montserrat',sans-serif">
+      <p class="label">02 · SOFT &amp; ELEGANT <span class="pair">Cormorant Garamond + Montserrat</span></p>
+      <h2 class="sample-title" style="font-family:'Cormorant Garamond',Georgia,serif">A little warmth,<br><em>fresh from the oven.</em></h2>
+      <p class="sample-copy">Small-batch bakes, thoughtfully made for cosy celebrations and everyday cravings.</p>
+      <div class="sample-menu"><strong style="font-family:'Cormorant Garamond',Georgia,serif">Everyday favourites</strong><br>Chocolate muffins · Vanilla muffins · Chocolate chip cookies</div>
+    </article>
+    <article style="font-family:'Nunito Sans',sans-serif">
+      <p class="label">03 · WARM &amp; CLASSIC <span class="pair">Lora + Nunito Sans</span></p>
+      <h2 class="sample-title" style="font-family:'Lora',Georgia,serif">A little warmth,<br><em>fresh from the oven.</em></h2>
+      <p class="sample-copy">Small-batch bakes, thoughtfully made for cosy celebrations and everyday cravings.</p>
+      <div class="sample-menu"><strong style="font-family:'Lora',Georgia,serif">Everyday favourites</strong><br>Chocolate muffins · Vanilla muffins · Chocolate chip cookies</div>
+    </article>
+    <article style="font-family:'Manrope',sans-serif">
+      <p class="label">04 · MODERN ARTISAN <span class="pair">DM Serif Display + Manrope</span></p>
+      <h2 class="sample-title" style="font-family:'DM Serif Display',Georgia,serif">A little warmth,<br><em>fresh from the oven.</em></h2>
+      <p class="sample-copy">Small-batch bakes, thoughtfully made for cosy celebrations and everyday cravings.</p>
+      <div class="sample-menu"><strong style="font-family:'DM Serif Display',Georgia,serif">Everyday favourites</strong><br>Chocolate muffins · Vanilla muffins · Chocolate chip cookies</div>
+    </article>
+    <article style="font-family:'DM Sans',sans-serif">
+      <p class="label">05 · CHARACTERFUL <span class="pair">Fraunces + DM Sans</span></p>
+      <h2 class="sample-title" style="font-family:'Fraunces',Georgia,serif">A little warmth,<br><em>fresh from the oven.</em></h2>
+      <p class="sample-copy">Small-batch bakes, thoughtfully made for cosy celebrations and everyday cravings.</p>
+      <div class="sample-menu"><strong style="font-family:'Fraunces',Georgia,serif">Everyday favourites</strong><br>Chocolate muffins · Vanilla muffins · Chocolate chip cookies</div>
+    </article>
+    <article style="font-family:'DM Sans',sans-serif">
+      <p class="label">06 · TIMELESS <span class="pair">Libre Baskerville + DM Sans</span></p>
+      <h2 class="sample-title" style="font-family:'Libre Baskerville',Georgia,serif">A little warmth,<br><em>fresh from the oven.</em></h2>
+      <p class="sample-copy">Small-batch bakes, thoughtfully made for cosy celebrations and everyday cravings.</p>
+      <div class="sample-menu"><strong style="font-family:'Libre Baskerville',Georgia,serif">Everyday favourites</strong><br>Chocolate muffins · Vanilla muffins · Chocolate chip cookies</div>
+    </article>
+    <article style="font-family:'Source Sans 3',sans-serif">
+      <p class="label">07 · EDITORIAL <span class="pair">Bodoni Moda + Source Sans 3</span></p>
+      <h2 class="sample-title" style="font-family:'Bodoni Moda',Georgia,serif">A little warmth,<br><em>fresh from the oven.</em></h2>
+      <p class="sample-copy">Small-batch bakes, thoughtfully made for cosy celebrations and everyday cravings.</p>
+      <div class="sample-menu"><strong style="font-family:'Bodoni Moda',Georgia,serif">Everyday favourites</strong><br>Chocolate muffins · Vanilla muffins · Chocolate chip cookies</div>
+    </article>
+    <article style="font-family:'Work Sans',sans-serif">
+      <p class="label">08 · GENTLE &amp; REFINED <span class="pair">Spectral + Work Sans</span></p>
+      <h2 class="sample-title" style="font-family:'Spectral',Georgia,serif">A little warmth,<br><em>fresh from the oven.</em></h2>
+      <p class="sample-copy">Small-batch bakes, thoughtfully made for cosy celebrations and everyday cravings.</p>
+      <div class="sample-menu"><strong style="font-family:'Spectral',Georgia,serif">Everyday favourites</strong><br>Chocolate muffins · Vanilla muffins · Chocolate chip cookies</div>
+    </article>
+    <article style="font-family:'Outfit',sans-serif">
+      <p class="label">09 · BOLD &amp; CONTEMPORARY <span class="pair">Gloock + Outfit</span></p>
+      <h2 class="sample-title" style="font-family:'Gloock',Georgia,serif">A little warmth,<br><em>fresh from the oven.</em></h2>
+      <p class="sample-copy">Small-batch bakes, thoughtfully made for cosy celebrations and everyday cravings.</p>
+      <div class="sample-menu"><strong style="font-family:'Gloock',Georgia,serif">Everyday favourites</strong><br>Chocolate muffins · Vanilla muffins · Chocolate chip cookies</div>
+    </article>
+    <article style="font-family:'Karla',sans-serif">
+      <p class="label">10 · HANDCRAFTED <span class="pair">Josefin Slab + Karla</span></p>
+      <h2 class="sample-title" style="font-family:'Josefin Slab',Georgia,serif">A little warmth,<br><em>fresh from the oven.</em></h2>
+      <p class="sample-copy">Small-batch bakes, thoughtfully made for cosy celebrations and everyday cravings.</p>
+      <div class="sample-menu"><strong style="font-family:'Josefin Slab',Georgia,serif">Everyday favourites</strong><br>Chocolate muffins · Vanilla muffins · Chocolate chip cookies</div>
+    </article>
+    <article style="font-family:'Lato',sans-serif">
+      <p class="label">11 · TRUSTED &amp; WELCOMING <span class="pair">Merriweather + Lato</span></p>
+      <h2 class="sample-title" style="font-family:'Merriweather',Georgia,serif">A little warmth,<br><em>fresh from the oven.</em></h2>
+      <p class="sample-copy">Small-batch bakes, thoughtfully made for cosy celebrations and everyday cravings.</p>
+      <div class="sample-menu"><strong style="font-family:'Merriweather',Georgia,serif">Everyday favourites</strong><br>Chocolate muffins · Vanilla muffins · Chocolate chip cookies</div>
+    </article>
+    <article style="font-family:'Lato',sans-serif">
+      <p class="label">12 · CLASSIC &amp; FRIENDLY <span class="pair">Alegreya + Lato</span></p>
+      <h2 class="sample-title" style="font-family:'Alegreya',Georgia,serif">A little warmth,<br><em>fresh from the oven.</em></h2>
+      <p class="sample-copy">Small-batch bakes, thoughtfully made for cosy celebrations and everyday cravings.</p>
+      <div class="sample-menu"><strong style="font-family:'Alegreya',Georgia,serif">Everyday favourites</strong><br>Chocolate muffins · Vanilla muffins · Chocolate chip cookies</div>
+    </article>
+    <article style="font-family:'DM Sans',sans-serif">
+      <p class="label">19 · HIGH-CONTRAST EDITORIAL <span class="pair">Bodoni Moda + DM Sans</span></p>
+      <h2 class="sample-title" style="font:400 clamp(38px,4.7vw,56px)/1.02 'Bodoni Moda',Georgia,serif;letter-spacing:-.035em">A little warmth,<br><em>fresh from the oven.</em></h2>
+      <p class="sample-copy">Small-batch bakes, thoughtfully made for cosy celebrations and everyday cravings.</p>
+      <div class="sample-menu"><strong style="font:400 25px/1.2 'Bodoni Moda',Georgia,serif">Everyday favourites</strong><br>Chocolate muffins · Vanilla muffins · Chocolate chip cookies</div>
+    </article>
+    <article style="font-family:'DM Sans',sans-serif">
+      <p class="label">20 · REFINED DISPLAY <span class="pair">Prata + DM Sans</span></p>
+      <h2 class="sample-title" style="font:400 clamp(36px,4.4vw,51px)/1.08 'Prata',Georgia,serif;letter-spacing:-.025em">A little warmth,<br><em>fresh from the oven.</em></h2>
+      <p class="sample-copy">Small-batch bakes, thoughtfully made for cosy celebrations and everyday cravings.</p>
+      <div class="sample-menu"><strong style="font:400 24px/1.2 'Prata',Georgia,serif">Everyday favourites</strong><br>Chocolate muffins · Vanilla muffins · Chocolate chip cookies</div>
+    </article>
+    <article style="font-family:'DM Sans',sans-serif">
+      <p class="label">21 · LIGHT &amp; LUXURIOUS <span class="pair">Italiana + DM Sans</span></p>
+      <h2 class="sample-title" style="font:400 clamp(39px,4.8vw,57px)/1.02 'Italiana',Georgia,serif;letter-spacing:-.025em">A little warmth,<br><em>fresh from the oven.</em></h2>
+      <p class="sample-copy">Small-batch bakes, thoughtfully made for cosy celebrations and everyday cravings.</p>
+      <div class="sample-menu"><strong style="font:400 27px/1.2 'Italiana',Georgia,serif">Everyday favourites</strong><br>Chocolate muffins · Vanilla muffins · Chocolate chip cookies</div>
+    </article>
+    <article style="font-family:'DM Sans',sans-serif">
+      <p class="label">22 · EXPRESSIVE EDITORIAL <span class="pair">Instrument Serif + DM Sans</span></p>
+      <h2 class="sample-title" style="font:400 clamp(40px,4.8vw,57px)/1.02 'Instrument Serif',Georgia,serif;letter-spacing:-.025em">A little warmth,<br><em>fresh from the oven.</em></h2>
+      <p class="sample-copy">Small-batch bakes, thoughtfully made for cosy celebrations and everyday cravings.</p>
+      <div class="sample-menu"><strong style="font:400 27px/1.2 'Instrument Serif',Georgia,serif">Everyday favourites</strong><br>Chocolate muffins · Vanilla muffins · Chocolate chip cookies</div>
+    </article>
+    <article style="font-family:'DM Sans',sans-serif">
+      <p class="label">23 · SOFT HIGH-CONTRAST <span class="pair">DM Serif Display + DM Sans</span></p>
+      <h2 class="sample-title" style="font:400 clamp(38px,4.5vw,53px)/1.04 'DM Serif Display',Georgia,serif;letter-spacing:-.025em">A little warmth,<br><em>fresh from the oven.</em></h2>
+      <p class="sample-copy">Small-batch bakes, thoughtfully made for cosy celebrations and everyday cravings.</p>
+      <div class="sample-menu"><strong style="font:400 25px/1.2 'DM Serif Display',Georgia,serif">Everyday favourites</strong><br>Chocolate muffins · Vanilla muffins · Chocolate chip cookies</div>
+    </article>
+    <article style="font-family:'DM Sans',sans-serif">
+      <p class="label">24 · AIRY &amp; CLASSIC <span class="pair">Libre Caslon Display + DM Sans</span></p>
+      <h2 class="sample-title" style="font:400 clamp(39px,4.8vw,56px)/1.02 'Libre Caslon Display',Georgia,serif;letter-spacing:-.025em">A little warmth,<br><em>fresh from the oven.</em></h2>
+      <p class="sample-copy">Small-batch bakes, thoughtfully made for cosy celebrations and everyday cravings.</p>
+      <div class="sample-menu"><strong style="font:400 26px/1.2 'Libre Caslon Display',Georgia,serif">Everyday favourites</strong><br>Chocolate muffins · Vanilla muffins · Chocolate chip cookies</div>
+    </article>
+    <article style="font-family:'DM Sans',sans-serif">
+      <p class="label">13 · CASUAL HANDWRITING <span class="pair">Caveat + DM Sans</span></p>
+      <h2 class="sample-title" style="font:500 clamp(38px,4.2vw,52px)/1.02 'Caveat',cursive;letter-spacing:0">A little warmth,<br><em>fresh from the oven.</em></h2>
+      <p class="sample-copy">Small-batch bakes, thoughtfully made for cosy celebrations and everyday cravings.</p>
+      <div class="sample-menu"><strong style="font:500 27px/1.2 'Caveat',cursive">Everyday favourites</strong><br>Chocolate muffins · Vanilla muffins · Chocolate chip cookies</div>
+    </article>
+    <article style="font-family:'DM Sans',sans-serif">
+      <p class="label">14 · WARM HAND-LETTERING <span class="pair">Kalam + DM Sans</span></p>
+      <h2 class="sample-title" style="font:400 clamp(30px,3.7vw,43px)/1.12 'Kalam',cursive;letter-spacing:0">A little warmth,<br><em>fresh from the oven.</em></h2>
+      <p class="sample-copy">Small-batch bakes, thoughtfully made for cosy celebrations and everyday cravings.</p>
+      <div class="sample-menu"><strong style="font:400 22px/1.2 'Kalam',cursive">Everyday favourites</strong><br>Chocolate muffins · Vanilla muffins · Chocolate chip cookies</div>
+    </article>
+    <article style="font-family:'DM Sans',sans-serif">
+      <p class="label">15 · FRIENDLY NOTEBOOK <span class="pair">Patrick Hand + DM Sans</span></p>
+      <h2 class="sample-title" style="font:400 clamp(36px,4vw,48px)/1.08 'Patrick Hand',cursive;letter-spacing:0">A little warmth,<br><em>fresh from the oven.</em></h2>
+      <p class="sample-copy">Small-batch bakes, thoughtfully made for cosy celebrations and everyday cravings.</p>
+      <div class="sample-menu"><strong style="font:400 25px/1.2 'Patrick Hand',cursive">Everyday favourites</strong><br>Chocolate muffins · Vanilla muffins · Chocolate chip cookies</div>
+    </article>
+    <article style="font-family:'DM Sans',sans-serif">
+      <p class="label">16 · SOFT &amp; PERSONAL <span class="pair">Handlee + DM Sans</span></p>
+      <h2 class="sample-title" style="font:400 clamp(32px,3.8vw,44px)/1.13 'Handlee',cursive;letter-spacing:0">A little warmth,<br><em>fresh from the oven.</em></h2>
+      <p class="sample-copy">Small-batch bakes, thoughtfully made for cosy celebrations and everyday cravings.</p>
+      <div class="sample-menu"><strong style="font:400 23px/1.2 'Handlee',cursive">Everyday favourites</strong><br>Chocolate muffins · Vanilla muffins · Chocolate chip cookies</div>
+    </article>
+    <article style="font-family:'DM Sans',sans-serif">
+      <p class="label">17 · ARTIST’S SKETCHBOOK <span class="pair">Architects Daughter + DM Sans</span></p>
+      <h2 class="sample-title" style="font:400 clamp(30px,3.5vw,41px)/1.15 'Architects Daughter',cursive;letter-spacing:0">A little warmth,<br><em>fresh from the oven.</em></h2>
+      <p class="sample-copy">Small-batch bakes, thoughtfully made for cosy celebrations and everyday cravings.</p>
+      <div class="sample-menu"><strong style="font:400 21px/1.2 'Architects Daughter',cursive">Everyday favourites</strong><br>Chocolate muffins · Vanilla muffins · Chocolate chip cookies</div>
+    </article>
+    <article style="font-family:'DM Sans',sans-serif">
+      <p class="label">18 · FLOURISHED SCRIPT <span class="pair">Satisfy + DM Sans</span></p>
+      <h2 class="sample-title" style="font:400 clamp(34px,3.8vw,47px)/1.12 'Satisfy',cursive;letter-spacing:0">A little warmth,<br><em>fresh from the oven.</em></h2>
+      <p class="sample-copy">Small-batch bakes, thoughtfully made for cosy celebrations and everyday cravings.</p>
+      <div class="sample-menu"><strong style="font:400 25px/1.2 'Satisfy',cursive">Everyday favourites</strong><br>Chocolate muffins · Vanilla muffins · Chocolate chip cookies</div>
+    </article>
+  </main>
+</body>
+</html>

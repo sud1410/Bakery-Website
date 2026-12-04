@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="[Add a short description of your bakery gallery.]">
+  <meta name="theme-color" content="#f2f6ef">
+  <title>Gallery — fromprooftopan</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <nav class="navigation page-width" aria-label="Main navigation">
+      <a class="wordmark" href="index.html" aria-label="fromprooftopan, home">fromprooftopan</a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-menu" aria-label="Open navigation menu"><span></span><span></span></button>
+      <div class="nav-links" id="site-menu">
+        <a href="index.html">Home</a><a href="menu.html">Menu</a><a href="story.html">Our story</a><a href="gallery.html" aria-current="page">Gallery</a><a class="nav-contact" href="contact.html">Contact <span aria-hidden="true">↗</span></a><a class="nav-instagram" href="https://www.instagram.com/fromprooftopan/" target="_blank" rel="noopener noreferrer">Instagram <span aria-hidden="true">↗</span></a>
+      </div>
+    </nav>
+  </header>
+  <main id="main">
+    <section class="page-intro page-width">
+      <p class="eyebrow">A few moments from the bakery</p>
+      <h1>Made with <em>care.</em></h1>
+      <p>A peek into our bakes, seasonal experiments, and moments from the kitchen.</p>
+    </section>
+    <section class="gallery-content section-space">
+      <div class="gallery-grid page-width">
+        <figure class="gallery-tile gallery-tall">
+          <button class="lightbox-trigger" type="button" aria-label="Enlarge temporary photograph of artisan bread"><img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=1100&q=85" alt="Temporary photograph of artisan bread" loading="lazy"></button>
+          <figcaption><span>Temporary photo</span><span>[Add a caption]</span></figcaption>
+        </figure>
+        <figure class="gallery-tile">
+          <button class="lightbox-trigger" type="button" aria-label="Enlarge temporary photograph of pastries"><img src="https://images.unsplash.com/photo-1585478259715-876acc5be8eb?auto=format&fit=crop&w=850&q=80" alt="Temporary photograph of pastries" loading="lazy"></button>
+          <figcaption><span>Temporary photo</span><span>[Add a caption]</span></figcaption>
+        </figure>
+        <figure class="gallery-tile">
+          <button class="lightbox-trigger" type="button" aria-label="Enlarge temporary photograph of a pastry"><img src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=850&q=80" alt="Temporary photograph of a pastry" loading="lazy"></button>
+          <figcaption><span>Temporary photo</span><span>[Add a caption]</span></figcaption>
+        </figure>
+        <figure class="gallery-tile">
+          <button class="lightbox-trigger" type="button" aria-label="Enlarge temporary photograph of a loaf of bread"><img src="https://images.unsplash.com/photo-1608198093002-ad4e005484c1?auto=format&fit=crop&w=850&q=80" alt="Temporary photograph of a loaf of bread" loading="lazy"></button>
+          <figcaption><span>Temporary photo</span><span>[Add a caption]</span></figcaption>
+        </figure>
+        <figure class="gallery-tile">
+          <button class="lightbox-trigger" type="button" aria-label="Enlarge temporary photograph of small cakes"><img src="https://images.unsplash.com/photo-1486427944299-d1955d23e34d?auto=format&fit=crop&w=850&q=80" alt="Temporary photograph of small cakes" loading="lazy"></button>
+          <figcaption><span>Temporary photo</span><span>[Add a caption]</span></figcaption>
+        </figure>
+        <figure class="gallery-tile">
+          <button class="lightbox-trigger" type="button" aria-label="Enlarge temporary photograph of a bakery display"><img src="https://images.unsplash.com/photo-1517433670267-08bbd4be890f?auto=format&fit=crop&w=850&q=80" alt="Temporary photograph of a bakery display" loading="lazy"></button>
+          <figcaption><span>Temporary photo</span><span>[Add a caption]</span></figcaption>
+        </figure>
+      </div>
+    </section>
+  </main>
+  <button class="floating-instagram" type="button" aria-label="Open Instagram information" aria-controls="welcome-note" aria-expanded="false">
+    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+      <rect x="3.5" y="3.5" width="17" height="17" rx="5"/>
+      <circle cx="12" cy="12" r="4"/>
+      <circle class="instagram-flash" cx="17.5" cy="6.8" r="1"/>
+    </svg>
+  </button>
+  <a class="floating-order" href="contact.html"><span class="order-dot" aria-hidden="true"></span> Order / Enquire <span aria-hidden="true">↗</span></a>
+  <aside class="welcome-note" id="welcome-note" aria-labelledby="welcome-title" hidden>
+    <button class="welcome-close" type="button" aria-label="Close Instagram pop-up">×</button>
+    <p class="eyebrow">Follow along</p>
+    <h2 id="welcome-title">Find us on Instagram</h2>
+    <p>See what’s happening at the bakery and find us at <strong>@fromprooftopan</strong>.</p>
+    <a class="welcome-instagram" href="https://www.instagram.com/fromprooftopan/" target="_blank" rel="noopener noreferrer">Visit our Instagram <span aria-hidden="true">↗</span></a>
+  </aside>
+  <dialog class="lightbox-dialog" id="gallery-lightbox" aria-label="Enlarged gallery photograph">
+    <button class="dialog-close" type="button" aria-label="Close enlarged photograph">×</button>
+    <img class="lightbox-image" src="" alt="">
+    <p class="lightbox-caption"></p>
+  </dialog>
+  <footer class="site-footer"><div class="footer-inner page-width"><p>Baked with care, shared with joy :)</p><a class="footer-top" href="#main">Back to top ↑</a></div></footer>
+</body>
+</html>
