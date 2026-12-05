@@ -97,10 +97,8 @@ h1 em, h2 em { color: var(--caramel); font-weight: 400; }
 .menu-group-heading::after { position: absolute; right: 0; bottom: 0; left: 0; height: 1px; background: linear-gradient(90deg, var(--caramel), rgba(79, 101, 69, .2) 72%, transparent); content: ""; }
 .menu-item-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
 .menu-item { position: relative; display: flex; min-width: 0; align-items: center; padding: 24px 23px; overflow: hidden; border: 1px solid rgba(79, 101, 69, .16); border-top: 2px solid rgba(124, 154, 99, .65); border-radius: 5px; background: linear-gradient(135deg, rgba(247, 249, 244, .96), rgba(242, 246, 239, .78)); box-shadow: 0 7px 20px rgba(43, 58, 47, .045); counter-increment: menu-item-number; transition: transform .2s ease, box-shadow .2s ease, background .2s ease; }
-.menu-item::after { position: absolute; right: 12px; bottom: -31px; color: rgba(79, 101, 69, .07); content: counter(menu-item-number, decimal-leading-zero); font: 500 76px/.9 var(--serif); pointer-events: none; }
 .menu-item:hover { transform: translateY(-3px); background: var(--ivory); box-shadow: 0 14px 28px rgba(43, 58, 47, .09); }
 .seasonal-menu .menu-item { border-top-color: var(--caramel); }
-.seasonal-menu .menu-item::after { color: rgba(124, 154, 99, .09); }
 .menu-item-heading { position: relative; z-index: 1; display: grid; width: 100%; grid-template-columns: minmax(0, 1fr) 191px; grid-template-rows: auto auto; align-items: start; column-gap: 17px; }
 .menu-item-heading h3 { grid-column: 1; grid-row: 1; min-width: 0; margin-bottom: 8px; font: 500 20px/1.35 var(--serif); }
 .menu-availability { display: flex; width: fit-content; align-items: center; gap: 8px; margin: -1px 0 13px; padding: 6px 11px 6px 7px; border-radius: 999px; background: var(--cocoa); color: var(--ivory); font-size: 13px; font-weight: 600; }
@@ -199,7 +197,7 @@ h1 em, h2 em { color: var(--caramel); font-weight: 400; }
 .delivery-card-copy > p:last-child { max-width: 580px; margin-bottom: 0; color: #33251f; font-size: 14px; }
 .contact-layout { display: grid; grid-template-columns: .92fr 1.08fr; align-items: start; gap: 7%; }
 .contact-details { display: grid; grid-template-columns: 1fr 1fr; align-content: start; gap: 22px 24px; }
-.contact-photo { position: relative; grid-column: 1 / -1; height: 245px; margin: 0; overflow: hidden; background: var(--beige); }
+.contact-photo { position: relative; grid-column: 1 / -1; width: 100%; aspect-ratio: 3 / 4; margin: 0; overflow: hidden; background: var(--beige); }
 .contact-photo img { height: 100%; object-fit: contain; }
 .contact-details-heading { grid-column: 1 / -1; margin: 4px 0 0; }
 .contact-details-heading .eyebrow { margin-bottom: 8px; }
@@ -599,6 +597,10 @@ h1 em, h2 em { color: var(--caramel); font-weight: 400; }
 /* Image adjustments */
 .contact-photo img { object-fit: cover; object-position: center 35%; }
 
-/* Gallery: consistent 4:5 product-style tiles in a 2 x 2 grid so each cake shows in full */
+/* Gallery: consistent square product-style tiles in a 2 x 2 grid so each cake shows in full */
 .gallery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: none; grid-auto-rows: auto; max-width: 760px; margin-inline: auto; }
-.gallery-tile { aspect-ratio: 4 / 5; }
+.gallery-tile { aspect-ratio: 1 / 1; }
+@media (max-width: 640px) {
+  .contact-photo { height: auto; }
+}
+.gallery-tile:nth-child(3) .lightbox-trigger img { object-position: 40% center; }
