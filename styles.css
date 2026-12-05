@@ -601,9 +601,9 @@ h1 em, h2 em { color: var(--caramel); font-weight: 400; }
 .gallery-tile { aspect-ratio: 1 / 1; }
 .gallery-tile:nth-child(3) .lightbox-trigger img { object-position: 40% center; }
 
-/* Contact photo: fixed 3:4 frame that works in every browser (padding ratio instead of aspect-ratio) */
-.contact-photo { width: 100%; height: 0; padding-bottom: 133.333%; }
-.contact-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 35%; }
+/* Contact photo: preserve the full original portrait image without cropping */
+.contact-photo { width: 100%; height: auto; padding-bottom: 0; }
+.contact-photo img { display: block; position: static; width: 100%; height: auto; object-fit: contain; object-position: center; }
 @media (max-width: 640px) {
-  .contact-photo { height: 0; }
+  .contact-photo { height: auto; padding-bottom: 0; }
 }
