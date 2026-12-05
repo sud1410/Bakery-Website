@@ -28,7 +28,7 @@ figure, h1, h2, h3, p { margin-top: 0; }
 .nav-links a { color: var(--espresso); font-size: 13px; text-decoration: none; transition: color .18s ease; }
 .nav-links a:hover, .nav-links a:focus-visible, .nav-links a[aria-current="page"]:not(.nav-contact) { color: var(--caramel); }
 .nav-links .nav-contact { padding: 9px 14px; border: 1px solid rgba(79, 101, 69, .35); }
-.nav-contact span { margin-left: 8px; }
+.nav-contact-icon { width: 14px; height: 14px; margin-left: 7px; vertical-align: -2px; }
 .nav-links .nav-instagram { padding: 9px 13px; background: var(--cocoa); color: var(--ivory); transition: background .2s ease, transform .2s ease; }
 .nav-links .nav-instagram:hover, .nav-links .nav-instagram:focus-visible { background: var(--espresso); color: var(--ivory); transform: translateY(-1px); }
 .nav-instagram span { margin-left: 6px; }
@@ -160,9 +160,16 @@ h1 em, h2 em { color: var(--caramel); font-weight: 400; }
 .gallery-note { margin: 20px auto 0; color: var(--muted); font-size: 12px; }
 
 .contact-content { padding-top: 15px; background: #e6efe2; }
-.delivery-details { max-width: 860px; padding-block: 48px; }
-.delivery-details h2 { margin-bottom: 10px; font-size: clamp(28px, 3.5vw, 38px); }
-.delivery-details > p:last-child { margin-bottom: 0; color: var(--muted); font-size: 14px; }
+.delivery-details { padding-block: 44px 60px; }
+.delivery-details-inner { display: grid; grid-template-columns: 150px 1fr; align-items: center; gap: clamp(28px, 6vw, 76px); max-width: 1000px; margin-inline: auto; }
+.delivery-illustration { display: grid; width: 140px; min-height: 120px; place-items: center; justify-self: center; border-radius: 48% 52% 46% 54%; background: #f0d36a; color: #242820; }
+.delivery-scooter-icon { width: 105px; height: 80px; }
+.delivery-card-copy { position: relative; z-index: 0; padding: 28px 32px; }
+.delivery-card-copy::before { position: absolute; z-index: -1; inset: 4px -18px 0 -18px; background-image: repeating-linear-gradient(135deg, transparent 0 14px, rgba(242, 214, 111, .88) 15px 48px, rgba(220, 183, 63, .72) 49px 54px, rgba(248, 222, 125, .9) 55px 79px, transparent 80px 96px), repeating-linear-gradient(135deg, transparent 0 37px, rgba(232, 198, 83, .55) 38px 67px, rgba(255, 235, 155, .8) 68px 74px, transparent 75px 108px), repeating-linear-gradient(43deg, rgba(255, 250, 220, .24) 0 2px, transparent 3px 9px); clip-path: polygon(2% 12%, 9% 8%, 18% 11%, 27% 4%, 36% 8%, 45% 2%, 55% 7%, 66% 3%, 76% 8%, 87% 4%, 98% 10%, 95% 22%, 100% 32%, 96% 43%, 99% 55%, 94% 67%, 99% 77%, 92% 87%, 96% 94%, 82% 91%, 70% 98%, 59% 92%, 47% 99%, 36% 93%, 24% 98%, 13% 92%, 4% 96%, 7% 83%, 1% 73%, 5% 61%, 0 49%, 4% 37%, 1% 26%); content: ""; }
+.delivery-card-copy .eyebrow { margin-bottom: 8px; }
+.delivery-card-copy h2 { margin-bottom: 12px; font-size: clamp(28px, 3.5vw, 42px); }
+.delivery-card-copy h2 em { color: #33251f; }
+.delivery-card-copy > p:last-child { max-width: 580px; margin-bottom: 0; color: #33251f; font-size: 14px; }
 .contact-layout { display: grid; grid-template-columns: .92fr 1.08fr; align-items: start; gap: 7%; }
 .contact-details { display: grid; grid-template-columns: 1fr 1fr; align-content: start; gap: 22px 24px; }
 .contact-photo { position: relative; grid-column: 1 / -1; height: 245px; margin: 0; overflow: hidden; background: var(--beige); }
@@ -188,6 +195,9 @@ h1 em, h2 em { color: var(--caramel); font-weight: 400; }
 .instagram-page-link:hover { color: var(--caramel); }
 .instagram-page-link svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.7; }
 .instagram-page-link .instagram-page-dot { fill: currentColor; stroke: none; }
+.phone-contact-link { display: inline-flex; align-items: center; gap: 8px; color: var(--cocoa); font-size: 14px; text-decoration: none; }
+.phone-contact-link:hover, .phone-contact-link:focus-visible { color: var(--caramel); }
+.phone-contact-link svg { width: 18px; height: 18px; }
 .orders-note { padding: 42px; background: var(--ivory); box-shadow: 0 12px 35px rgba(43, 58, 47, .045); }
 .orders-note h2 { margin-bottom: 17px; font-size: clamp(32px, 4vw, 43px); }
 .orders-note > p:not(.eyebrow) { color: var(--muted); font-size: 14px; }
@@ -281,7 +291,12 @@ h1 em, h2 em { color: var(--caramel); font-weight: 400; }
   .menu-preview-card { padding: 22px; }
   .preview-season-list { grid-template-columns: 1fr; gap: 9px; }
   .menu-preview-link { grid-column: auto; justify-self: start; margin-top: 5px; }
-  .delivery-details { padding-block: 35px; }
+  .delivery-details { padding-block: 30px 42px; }
+  .delivery-details-inner { grid-template-columns: 1fr; gap: 14px; text-align: center; }
+  .delivery-illustration { min-height: 74px; }
+  .delivery-scooter-icon { width: 70px; height: 54px; }
+  .delivery-card-copy { padding: 26px 20px; }
+  .delivery-card-copy::before { inset: 0 -5px; }
 }
 
 @media (max-width: 370px) {
@@ -482,7 +497,8 @@ h1 em, h2 em { color: var(--caramel); font-weight: 400; }
 }
 
 .instagram-preview .eyebrow {
-  color: #d7ae88;
+  color: #e7bd8e;
+  text-shadow: 0 1px 0 #805a3b;
 }
 
 .instagram-preview-copy h2 {
@@ -492,7 +508,8 @@ h1 em, h2 em { color: var(--caramel); font-weight: 400; }
 }
 
 .instagram-preview-copy h2 em {
-  color: #d7ae88;
+  color: #e7bd8e;
+  text-shadow: 0 1px 0 #805a3b, 0 2px 0 #68472f;
 }
 
 .instagram-preview-copy > p:not(.eyebrow) {
