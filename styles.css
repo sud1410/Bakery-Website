@@ -196,7 +196,7 @@ h1 em, h2 em { color: var(--caramel); font-weight: 400; }
 .delivery-card-copy h2 em { color: #33251f; }
 .delivery-card-copy > p:last-child { max-width: 580px; margin-bottom: 0; color: #33251f; font-size: 14px; }
 .contact-layout { display: grid; grid-template-columns: .92fr 1.08fr; align-items: start; gap: 7%; }
-.contact-details { display: grid; grid-template-columns: 1fr 1fr; align-content: start; gap: 22px 24px; }
+.contact-details { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-content: start; gap: 22px 24px; }
 .contact-photo { position: relative; grid-column: 1 / -1; margin: 0; overflow: hidden; background: var(--beige); }
 .contact-photo img { height: 100%; object-fit: contain; }
 .contact-details-heading { grid-column: 1 / -1; margin: 4px 0 0; }
@@ -219,9 +219,10 @@ h1 em, h2 em { color: var(--caramel); font-weight: 400; }
 .instagram-page-link:hover { color: var(--caramel); }
 .instagram-page-link svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.7; }
 .instagram-page-link .instagram-page-dot { fill: currentColor; stroke: none; }
-.phone-contact-link { display: inline-flex; align-items: center; gap: 8px; color: var(--cocoa); font-size: 14px; text-decoration: none; }
-.phone-contact-link:hover, .phone-contact-link:focus-visible { color: var(--caramel); }
-.phone-contact-link svg { width: 18px; height: 18px; }
+.phone-contact-link, .whatsapp-contact-link { display: inline-flex; align-items: center; gap: 8px; color: var(--cocoa); font-size: 14px; text-decoration: none; }
+.phone-contact-link span { white-space: nowrap; }
+.phone-contact-link:hover, .phone-contact-link:focus-visible, .whatsapp-contact-link:hover, .whatsapp-contact-link:focus-visible { color: var(--caramel); }
+.phone-contact-link svg, .whatsapp-contact-link svg { width: 18px; height: 18px; }
 .orders-note { padding: 42px; background: var(--ivory); box-shadow: 0 12px 35px rgba(43, 58, 47, .045); }
 .orders-note h2 { margin-bottom: 17px; font-size: clamp(32px, 4vw, 43px); }
 .orders-note > p:not(.eyebrow) { color: var(--muted); font-size: 14px; }
@@ -298,7 +299,7 @@ h1 em, h2 em { color: var(--caramel); font-weight: 400; }
   .page-cta { padding-block: 60px 72px; }
   .gallery-grid { grid-template-rows: none; grid-auto-rows: 210px; gap: 10px; }
   .contact-layout { grid-template-columns: 1fr; gap: 35px; }
-  .contact-details { gap: 20px 16px; }
+  .contact-details { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px 16px; }
   .contact-photo { height: min(60vw, 300px); }
   .orders-note { padding: 30px 24px; }
   .footer-inner { min-height: 150px; flex-wrap: wrap; gap: 8px 16px; padding-block: 18px 78px; }
@@ -321,7 +322,7 @@ h1 em, h2 em { color: var(--caramel); font-weight: 400; }
   .delivery-card-copy::before { inset: 0 -5px; }
 }
 
-@media (max-width: 370px) {
+@media (max-width: 640px) {
   .contact-details { grid-template-columns: 1fr; }
 }
 
@@ -564,6 +565,14 @@ h1 em, h2 em { color: var(--caramel); font-weight: 400; }
   background: var(--cocoa);
 }
 
+.instagram-tiles a::before,
+.instagram-tiles a::after,
+.contact-photo::before,
+.contact-photo::after {
+  display: none;
+  content: none;
+}
+
 .instagram-tiles img {
   height: 100%;
   object-fit: cover;
@@ -596,14 +605,16 @@ h1 em, h2 em { color: var(--caramel); font-weight: 400; }
 
 /* Image adjustments */
 
-/* Gallery: consistent square product-style tiles in a 2 x 2 grid so each cake shows in full */
-.gallery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: none; grid-auto-rows: auto; max-width: 760px; margin-inline: auto; }
-.gallery-tile { aspect-ratio: 1 / 1; }
-.gallery-tile:nth-child(3) .lightbox-trigger img { object-position: 40% center; }
+/* Gallery: freestyle column flow that preserves each photo's natural proportions */
+.gallery-grid { display: block; columns: 2; column-gap: 14px; max-width: var(--content); margin-inline: auto; }
+.gallery-tile { display: inline-block; width: fit-content; max-width: 100%; margin: 0 0 14px; overflow: visible; break-inside: avoid; background: transparent; }
+.gallery-tile .lightbox-trigger { position: relative; display: block; inset: auto; width: fit-content; height: auto; }
+.gallery-tile img { width: auto; max-width: 100%; height: auto; object-fit: contain; }
 
 /* Contact photo: preserve the full original portrait image without cropping */
 .contact-photo { width: 100%; height: auto; padding-bottom: 0; }
 .contact-photo img { display: block; position: static; width: 100%; height: auto; object-fit: contain; object-position: center; }
 @media (max-width: 640px) {
+  .gallery-grid { columns: 1; }
   .contact-photo { height: auto; padding-bottom: 0; }
 }

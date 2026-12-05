@@ -96,9 +96,10 @@ if (lightbox) {
     button.addEventListener("click", () => {
       const image = button.querySelector("img");
       const figure = button.closest("figure");
+      const figcaption = figure.querySelector("figcaption");
       lightboxImage.src = image.src;
       lightboxImage.alt = image.alt;
-      lightboxCaption.textContent = `${image.alt} · ${figure.querySelector("figcaption").textContent}`;
+      lightboxCaption.textContent = figcaption ? `${image.alt} · ${figcaption.textContent}` : image.alt;
       lightbox.showModal();
     });
   });
