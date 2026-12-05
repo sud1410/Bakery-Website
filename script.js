@@ -153,3 +153,151 @@ if (welcomeNote) {
     }
   });
 }
+
+const orderBuilder = document.querySelector("#order-builder");
+
+if (orderBuilder) {
+  const orderSummary = orderBuilder.querySelector("#order-summary");
+  const emptyMessage = orderBuilder.querySelector("#order-empty");
+  const subtotal = orderBuilder.querySelector("#order-subtotal");
+  const orderButton = orderBuilder.querySelector("#order-instagram");
+  const orderStatus = orderBuilder.querySelector("#order-builder-status");
+  const messageFallback = orderBuilder.querySelector("#order-message-fallback");
+  const floatingOrderCount = document.querySelector("#menu-order-count");
+  const cartToast = document.querySelector("#cart-toast");
+  const selectedItems = new Map();
+  let cartToastTimer;
+  const formatPrice = (amount) => `₹${amount.toLocaleString("en-IN")}`;
+
+  const showCartToast = () => {
+    window.clearTimeout(cartToastTimer);
+    cartToast.hidden = false;
+    cartToast.classList.remove("is-visible");
+    cartToast.textContent = "";
+    window.requestAnimationFrame(() => {
+      cartToast.textContent = "Added to cart, scroll down to view";
+      cartToast.classList.add("is-visible");
+    });
+    cartToastTimer = window.setTimeout(() => {
+      cartToast.classList.remove("is-visible");
+      window.setTimeout(() => {
+        if (!cartToast.classList.contains("is-visible")) cartToast.hidden = true;
+      }, 180);
+    }, 2000);
+  };
+
+  const createOrderMessage = () => {
+    const items = Array.from(selectedItems.values());
+    const total = items.reduce((sum, item) => sum + item.price * item.quantity, 0);
+    return [
+      "Hi! I’d like to enquire about this order:",
+      ...items.map((item) => `${item.quantity} × ${item.product} — ${item.size}: ${formatPrice(item.price * item.quantity)}`),
+      `Menu subtotal (delivery not included): ${formatPrice(total)}`,
+      "Could you please confirm availability and delivery details?",
+    ].join("\n");
+  };
+
+  const renderOrder = () => {
+    orderSummary.replaceChildren();
+    const items = Array.from(selectedItems.entries());
+    const boxCount = items.reduce((sum, [, item]) => sum + item.quantity, 0);
+    const total = items.reduce((sum, [, item]) => sum + item.price * item.quantity, 0);
+
+    items.forEach(([key, item]) => {
+      const row = document.createElement("li");
+      row.className = "order-summary-item";
+
+      const name = document.createElement("span");
+      name.className = "order-summary-name";
+      name.textContent = `${item.product} — ${item.size}`;
+
+      const lineTotal = document.createElement("span");
+      lineTotal.className = "order-summary-line-total";
+      lineTotal.textContent = formatPrice(item.price * item.quantity);
+
+      const controls = document.createElement("div");
+      controls.className = "order-summary-controls";
+
+      const decrease = document.createElement("button");
+      decrease.className = "order-quantity-button";
+      decrease.type = "button";
+      decrease.dataset.action = "decrease";
+      decrease.dataset.key = key;
+      decrease.setAttribute("aria-label", `Remove one ${item.size} of ${item.product}`);
+      decrease.textContent = "−";
+
+      const quantity = document.createElement("span");
+      quantity.className = "order-quantity";
+      quantity.textContent = String(item.quantity);
+      quantity.setAttribute("aria-label", `Quantity: ${item.quantity}`);
+
+      const increase = document.createElement("button");
+      increase.className = "order-quantity-button";
+      increase.type = "button";
+      increase.dataset.action = "increase";
+      increase.dataset.key = key;
+      increase.setAttribute("aria-label", `Add one ${item.size} of ${item.product}`);
+      increase.textContent = "+";
+
+      controls.append(decrease, quantity, increase);
+      row.append(name, lineTotal, controls);
+      orderSummary.append(row);
+    });
+
+    emptyMessage.hidden = items.length > 0;
+    subtotal.hidden = items.length === 0;
+    subtotal.textContent = `Menu subtotal (delivery not included): ${formatPrice(total)}`;
+    orderButton.disabled = items.length === 0;
+    if (floatingOrderCount) floatingOrderCount.textContent = `Your order · ${boxCount}`;
+    messageFallback.hidden = true;
+  };
+
+  document.querySelectorAll(".menu-option").forEach((button) => {
+    button.addEventListener("click", () => {
+      const product = button.closest(".menu-item").querySelector("h3").textContent.trim();
+      const size = button.dataset.size;
+      const price = Number(button.dataset.price);
+      const key = JSON.stringify([product, size]);
+      const item = selectedItems.get(key) || { product, size, price, quantity: 0 };
+      item.quantity += 1;
+      selectedItems.set(key, item);
+      renderOrder();
+      showCartToast();
+    });
+  });
+
+  orderSummary.addEventListener("click", (event) => {
+    const control = event.target.closest("button[data-action]");
+    if (!control) return;
+
+    const item = selectedItems.get(control.dataset.key);
+    if (!item) return;
+    if (control.dataset.action === "increase") item.quantity += 1;
+    else if (control.dataset.action === "decrease") item.quantity -= 1;
+    if (item.quantity <= 0) selectedItems.delete(control.dataset.key);
+    else selectedItems.set(control.dataset.key, item);
+
+    renderOrder();
+    orderStatus.textContent = selectedItems.size
+      ? "Your selection has been updated."
+      : "Your selection is empty. Choose box sizes above to add items.";
+  });
+
+  orderButton.addEventListener("click", async () => {
+    if (selectedItems.size === 0) return;
+
+    const message = createOrderMessage();
+    window.open("https://www.instagram.com/direct/t/17853182388603242/", "_blank", "noopener,noreferrer");
+
+    try {
+      await navigator.clipboard.writeText(message);
+      orderStatus.textContent = "Your order is copied. Paste it into the Instagram chat to send your enquiry.";
+    } catch (error) {
+      messageFallback.hidden = false;
+      messageFallback.value = message;
+      messageFallback.focus();
+      messageFallback.select();
+      orderStatus.textContent = "Instagram has opened. Clipboard access wasn’t available, so copy the selected order text below and paste it into the chat.";
+    }
+  });
+}
