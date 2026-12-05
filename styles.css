@@ -197,7 +197,7 @@ h1 em, h2 em { color: var(--caramel); font-weight: 400; }
 .delivery-card-copy > p:last-child { max-width: 580px; margin-bottom: 0; color: #33251f; font-size: 14px; }
 .contact-layout { display: grid; grid-template-columns: .92fr 1.08fr; align-items: start; gap: 7%; }
 .contact-details { display: grid; grid-template-columns: 1fr 1fr; align-content: start; gap: 22px 24px; }
-.contact-photo { position: relative; grid-column: 1 / -1; width: 100%; aspect-ratio: 3 / 4; margin: 0; overflow: hidden; background: var(--beige); }
+.contact-photo { position: relative; grid-column: 1 / -1; margin: 0; overflow: hidden; background: var(--beige); }
 .contact-photo img { height: 100%; object-fit: contain; }
 .contact-details-heading { grid-column: 1 / -1; margin: 4px 0 0; }
 .contact-details-heading .eyebrow { margin-bottom: 8px; }
@@ -595,12 +595,15 @@ h1 em, h2 em { color: var(--caramel); font-weight: 400; }
 }
 
 /* Image adjustments */
-.contact-photo img { object-fit: cover; object-position: center 35%; }
 
 /* Gallery: consistent square product-style tiles in a 2 x 2 grid so each cake shows in full */
 .gallery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: none; grid-auto-rows: auto; max-width: 760px; margin-inline: auto; }
 .gallery-tile { aspect-ratio: 1 / 1; }
-@media (max-width: 640px) {
-  .contact-photo { height: auto; }
-}
 .gallery-tile:nth-child(3) .lightbox-trigger img { object-position: 40% center; }
+
+/* Contact photo: fixed 3:4 frame that works in every browser (padding ratio instead of aspect-ratio) */
+.contact-photo { width: 100%; height: 0; padding-bottom: 133.333%; }
+.contact-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 35%; }
+@media (max-width: 640px) {
+  .contact-photo { height: 0; }
+}
