@@ -307,8 +307,9 @@ if (orderBuilder) {
       : "Clipboard access wasn’t available, so copy the selected order text below and paste it into the Instagram chat.";
 
     // Open Instagram only after the permission step is finished.
-    const instagramWindow = window.open(instagramChatUrl, "_blank", "noopener,noreferrer");
-    // If the browser blocks the pop-up, go to Instagram in this tab instead.
-    if (!instagramWindow) window.location.href = instagramChatUrl;
+    // Open Instagram in a new tab only; this page stays as it is.
+    // (No "noopener" feature here: it makes window.open return null even when it works.)
+    const instagramWindow = window.open(instagramChatUrl, "_blank");
+    if (instagramWindow) instagramWindow.opener = null;
   });
 }
