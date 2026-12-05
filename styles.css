@@ -595,3 +595,13 @@ h1 em, h2 em { color: var(--caramel); font-weight: 400; }
   .instagram-preview-inner { grid-template-columns: 1fr; gap: 29px; }
   .instagram-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
 }
+
+/* Image adjustments */
+.contact-photo img { object-fit: cover; object-position: center 35%; }
+
+/* Gallery: consistent 4:5 product-style tiles so each cake shows in full */
+.gallery-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: none; grid-auto-rows: auto; }
+.gallery-tile { aspect-ratio: 4 / 5; }
+@media (max-width: 900px) {
+  .gallery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: auto; }
+}

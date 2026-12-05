@@ -287,17 +287,28 @@ if (orderBuilder) {
     if (selectedItems.size === 0) return;
 
     const message = createOrderMessage();
-    window.open("https://www.instagram.com/direct/t/17853182388603242/", "_blank", "noopener,noreferrer");
+    const instagramChatUrl = "https://www.instagram.com/direct/t/17853182388603242/";
+    let copied = false;
 
+    // Ask for clipboard permission first, so the prompt appears on this page
+    // before the user is sent to Instagram.
     try {
       await navigator.clipboard.writeText(message);
-      orderStatus.textContent = "Your order is copied. Paste it into the Instagram chat to send your enquiry.";
+      copied = true;
     } catch (error) {
       messageFallback.hidden = false;
       messageFallback.value = message;
       messageFallback.focus();
       messageFallback.select();
-      orderStatus.textContent = "Instagram has opened. Clipboard access wasn’t available, so copy the selected order text below and paste it into the chat.";
     }
+
+    orderStatus.textContent = copied
+      ? "Your order is copied. Paste it into the Instagram chat to send your enquiry."
+      : "Clipboard access wasn’t available, so copy the selected order text below and paste it into the Instagram chat.";
+
+    // Open Instagram only after the permission step is finished.
+    const instagramWindow = window.open(instagramChatUrl, "_blank", "noopener,noreferrer");
+    // If the browser blocks the pop-up, go to Instagram in this tab instead.
+    if (!instagramWindow) window.location.href = instagramChatUrl;
   });
 }
